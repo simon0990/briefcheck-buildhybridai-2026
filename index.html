@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="Review a product request and decide what needs clarifying before work begins." />
+    <title>BriefCheck — Product request review</title>
+  </head>
+  <body>
+    <main class="shell">
+      <header class="masthead">
+        <a href="./" aria-label="BriefCheck home" class="brand"><span class="mark" aria-hidden="true">✓</span> BriefCheck</a>
+        <span class="workspace">Product request review</span>
+      </header>
+      <section class="intro" aria-labelledby="page-title">
+        <h1 id="page-title">Make the ask clear.</h1>
+        <p>Find missing decisions before a product request turns into work.</p>
+      </section>
+      <div class="columns">
+        <section class="panel input" aria-labelledby="input-title">
+          <div class="panel-head"><h2 id="input-title">Incoming request</h2><button class="link" id="example" type="button">Try an example</button></div>
+          <label class="sr-only" for="request">Product request</label>
+          <textarea id="request" rows="9" maxlength="4200" placeholder="Paste a request from a stakeholder…" aria-describedby="request-hint"></textarea>
+          <div class="input-meta"><span id="request-hint">Use a fictional request for the demo.</span><span id="character-count">0 / 4,200</span></div>
+          <div class="controls">
+            <button class="primary" id="local-run" type="button">Review on this device</button>
+            <button class="secondary" id="cloud-preview" type="button">Review what to send</button>
+          </div>
+          <p class="helper">Device review keeps the request on this device. Cloud review sends only the text you approve.</p>
+          <p id="device-status" class="feedback" role="status"></p>
+        </section>
+        <section class="panel output" aria-labelledby="result-title">
+          <div class="panel-head"><h2 id="result-title">Review</h2><span id="route" class="pill" hidden></span></div>
+          <div id="empty" class="empty"><span class="empty-icon" aria-hidden="true">?</span><p>Your review goes here</p><span>See what’s decided, what’s missing, and what to ask next.</span></div>
+          <div id="results" hidden aria-live="polite">
+            <p id="summary" class="summary"></p>
+            <dl id="checks" class="checks"></dl>
+            <h3>Ask next</h3><ol id="questions"></ol>
+          </div>
+        </section>
+      </div>
+      <dialog id="cloud-dialog" aria-labelledby="cloud-title" aria-describedby="cloud-help">
+        <form method="dialog" class="dialog-content">
+          <div class="panel-head"><h2 id="cloud-title">Review what goes to Google</h2><button class="link" value="cancel">Close</button></div>
+          <p id="cloud-help">Lines starting with “Private:” are left out. Common email, phone and reference patterns are masked. Read and edit the draft before sending it.</p>
+          <label for="excerpt">Text Google’s cloud Gemini model will receive</label>
+          <textarea id="excerpt" rows="8" maxlength="4200"></textarea>
+          <p class="helper">BriefCheck sends this text and its review instructions when you select Send and review.</p>
+          <div class="controls"><button class="secondary" value="cancel">Cancel</button><button class="primary" id="send" type="button">Send and review</button></div>
+        </form>
+      </dialog>
+      <footer>Gemini Nano in Chrome · Firebase AI Logic</footer>
+    </main>
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>
